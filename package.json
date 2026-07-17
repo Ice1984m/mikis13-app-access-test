@@ -1,0 +1,7 @@
+{
+  "name": "mikis13-app-access-test",
+  "private": true,
+  "scripts": {
+    "test": "node tests/test.js"
+  }
+}

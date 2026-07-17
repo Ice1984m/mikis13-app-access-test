@@ -1,0 +1,43 @@
+name: Mikis13 App Access Test
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Toegangstest uitvoeren
+        run: npm test
+
+      - name: Toestemmingsbewijs maken
+        run: |
+          mkdir -p proof
+
+          {
+            echo "# Mikis13 App Access"
+            echo
+            echo "Status: GESLAAGD"
+            echo "Commit: $GITHUB_SHA"
+            echo "Run: $GITHUB_RUN_NUMBER"
+            echo
+            echo "Toestemming voor ontwikkeling en testdownloads."
+          } > proof/app-toegang.md
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mikis13-app-toegang
+          path: proof/app-toegang.md
